@@ -1,0 +1,13 @@
+{
+    "concurrency":  1,
+    "id":  "o87-lowmem",
+    "ram_gb":  32,
+    "vram_gb":  8,
+    "sm":  89,
+    "target_drafter":  "DFlash2",
+    "status":  "proposed_not_validated",
+    "os":  "Windows",
+    "gpu":  "RTX 4060",
+    "context_start":  4096,
+    "model_quant":  "UD-IQ4_XS"
+}
