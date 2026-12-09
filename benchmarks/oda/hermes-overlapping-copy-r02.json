@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "host": "ODA",
+  "purpose": "native CUDA measurement helper: union of overlapping half-open intervals measured on the same common clock, not CUDA speedup",
+  "run_id": "run_eda94d9d798c45d6a2abcf1968b4485a",
+  "start_utc": "2026-12-09T12:52:36.5505986Z",
+  "complete_observed_utc": "2026-12-09T12:53:07.5777712Z",
+  "execution": "existing local official Hermes authenticated Runs; source model selected from current Strata inventory; independent machine admission",
+  "submit_http": 202,
+  "tools_started": 13,
+  "tools_completed": 13,
+  "run_completed_events": 1,
+  "commit": "9941d033220c2e61e7496b4c2fc90fe3a331996e",
+  "file": "copy_coverage.py",
+  "verified_tests": 9,
+  "oracle_sha256": "75bf71c8d3f48604f2d50f61bebbbdfb23c2b786f395ed8fbd0c873c5018c6c8",
+  "events_local_sha256": "8f0b1c55b28976ea4b306584109c1b8c9497690f3a0210d5150e133499221bfc",
+  "worktree_clean": true,
+  "other_hosts_not_required": true
+}
