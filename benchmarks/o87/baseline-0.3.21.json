@@ -1,0 +1,12 @@
+{
+    "api":  "PASS",
+    "gpu_expert_slots":  38,
+    "gpu_mib":  5531,
+    "host_expert_slots":  211,
+    "engine":  "0.3.21",
+    "prompt_tokens":  48,
+    "completion_tokens":  512,
+    "speed":  "NOT_VERIFIED",
+    "context":  4096,
+    "drafter":  "none"
+}
