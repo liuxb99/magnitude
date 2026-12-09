@@ -1,0 +1,13 @@
+{
+    "concurrency":  1,
+    "id":  "oda-sm120",
+    "ram_gb":  64,
+    "vram_gb":  16,
+    "sm":  120,
+    "target_drafter":  "DFlash2",
+    "status":  "proposed_not_validated",
+    "os":  "Windows",
+    "gpu":  "RTX 5060 Ti",
+    "context_start":  4096,
+    "model_quant":  "UD-IQ4_XS"
+}
