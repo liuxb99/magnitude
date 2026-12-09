@@ -1,0 +1,46 @@
+{
+  "status": "RECORDED_NOT_CONTROLLED_AB",
+  "engine": "Magnitude 0.3.21 Windows native CUDA",
+  "hardware": {
+    "cpu": "i7-13700HX",
+    "ram_gb": 32,
+    "gpu": "RTX 4060 Laptop",
+    "vram_gb": 8
+  },
+  "model_family": "Qwen4-35B-A3B Abliterated UD-IQ4_XS",
+  "context_reported": 4096,
+  "live_model_shard_mapping": "NOT_VERIFIED; separately verified matched files are not proof of current resident source",
+  "candidate": "official DFlash2 BF16 (operator configured); native response exposes draft counters",
+  "cold_or_warm": "NOT_VERIFIED",
+  "concurrency": "NOT_VERIFIED",
+  "response": {
+    "finish_reason": "length",
+    "prompt_tokens": 48,
+    "completion_tokens": 512,
+    "ttft_ms": 5626.622,
+    "prefill_tps": 8.544599292560584,
+    "decode_tps": 7.059209077456569,
+    "decode_ms": 72387.7129,
+    "elapsed_seconds": 78.424453,
+    "end_to_end_tps": 6.5285759787192905,
+    "drafted_tokens": 654,
+    "accepted_tokens": 329,
+    "acceptance_fraction": 0.5030581039755352
+  },
+  "allocation_snapshot": {
+    "total_experts": 256,
+    "gpu_slots": 22,
+    "host_slots": 209,
+    "reported_disk_tier_bytes": 16943939584,
+    "note": "Snapshot timing relative to decode and actual SSD I/O are not independently verified."
+  },
+  "separate_unmatched_no_draft_128": {
+    "prompt_tokens": 30,
+    "completion_tokens": 128,
+    "decode_tps": 4.789426202001917,
+    "elapsed_seconds": 28.2541328,
+    "end_to_end_tps": 4.530310694936635,
+    "comparability": "Different prompt length and output length; no speedup claim."
+  },
+  "lifecycle": "Existing service read only; no load, restart or new inference issued for this receipt."
+}
