@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "engine_scope": "SM120 Windows CUDA admission diagnostic (not a kernel/driver change)",
+  "agent": {
+    "host": "ODA",
+    "source": "existing official Hermes Runs API on loopback",
+    "run_id": "run_ffaf76e538ce48fd90fd23c6269ec897",
+    "http_submit": 202,
+    "status": "completed",
+    "start_utc": "2026-12-09T12:44:51.0955080Z",
+    "completed_observed_utc": "2026-12-09T12:45:18.3611482Z",
+    "model_selected_at_request": "single ID from authorized Strata live inventory",
+    "tool_started": 9,
+    "tool_completed": 9,
+    "real_completion_events": 1
+  },
+  "change": {
+    "base": "3fefc60fe08980108d2f0492c200f368bafb7551",
+    "local_git": "8e0317b49b17598c048a257236525bf1d3f80510",
+    "file": "admission.py",
+    "purpose": "Reject admission when either own WDDM DXGI available budget or NVML free is less than planned bytes plus the reserve.",
+    "test_before": "failed on independent DXGI gate",
+    "test_after": "8/8",
+    "oracle_sha256": "3f3f63238b9eaa4384cc889410eb8a85ba573bfb79577b758fdc2f6562cd8040"
+  },
+  "caveats": [
+    "No implementation integrated into production engine.",
+    "No GPU kernel or end-to-end throughput gain claimed.",
+    "Second host was not submitted, no overlap or four-worker acceptance."
+  ]
+}
