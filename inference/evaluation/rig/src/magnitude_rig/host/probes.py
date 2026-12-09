@@ -4,12 +4,13 @@
   VM statistics.
 - Linux: /sys/class/thermal zones, hwmon temperatures, nvidia-smi, /proc/stat, /proc/meminfo.
 - Windows: nvidia-smi, system CPU times and memory status; other temperatures are reported
-  unsupported.
+  unsupported. System commit is reported separately from physical memory on Windows.
 
 Utilization is measured since the previous reading (the first since the probe opened).
 Memory is used and total bytes: `system` (what processes hold: total less what is available
 without swapping on Linux and Windows, Activity Monitor's "Memory Used" on macOS) and each
-NVIDIA GPU's own memory (`gpuN`).
+NVIDIA GPU's own memory (`gpuN`). Windows also reports `system_commit` as committed bytes and
+commit limit (not physical resident bytes or pagefile I/O).
 Sensor groups describe CPU/GPU associations, not documented core identities.
 """
 
@@ -390,6 +391,36 @@ def windows_memory_status() -> MemoryStatus:
     return status
 
 
+class _PerformanceInformation(c.Structure):
+    """Win32 PERFORMANCE_INFORMATION (SIZE_T quantities are in pages)."""
+
+    _fields_ = (
+        [("size", c.c_uint32)]
+        + [
+            (name, c.c_size_t)
+            for name in (
+                "commit_total", "commit_limit", "commit_peak", "physical_total",
+                "physical_available", "system_cache", "kernel_total", "kernel_paged",
+                "kernel_nonpaged", "page_size",
+            )
+        ]
+        + [(name, c.c_uint32) for name in ("handle_count", "process_count", "thread_count")]
+    )
+
+
+def windows_commit_memory() -> Dict[str, int]:
+    """Systemwide commit charge and limit, independent from physical availability."""
+    info = _PerformanceInformation(size=c.sizeof(_PerformanceInformation))
+    call = c.windll.psapi.GetPerformanceInfo
+    call.argtypes = [c.POINTER(_PerformanceInformation), c.c_uint32]
+    call.restype = c.c_int
+    if not call(c.byref(info), info.size):
+        raise OSError("GetPerformanceInfo failed")
+    if not info.page_size or not info.commit_limit or info.commit_total > info.commit_limit:
+        raise ValueError("GetPerformanceInfo returned incoherent commit data")
+    return _memory(info.commit_total * info.page_size, info.commit_limit * info.page_size)
+
+
 def _windows_ticks() -> Tuple[int, int]:
     idle, kernel, user = _FileTime(), _FileTime(), _FileTime()
     if not c.windll.kernel32.GetSystemTimes(c.byref(idle), c.byref(kernel), c.byref(user)):
@@ -399,7 +430,7 @@ def _windows_ticks() -> Tuple[int, int]:
 
 
 class WindowsProbe:
-    source = "Windows: nvidia-smi, GetSystemTimes, GlobalMemoryStatusEx"
+    source = "Windows: nvidia-smi, GetSystemTimes, GlobalMemoryStatusEx, GetPerformanceInfo"
     grouping = "nvidia-smi GPUs are GPU; other temperatures are unsupported on Windows"
 
     def __init__(self):
@@ -420,6 +451,10 @@ class WindowsProbe:
             )
         except OSError as error:
             errors["memory:system"] = _failure(error)
+        try:
+            memory["system_commit"] = windows_commit_memory()
+        except (OSError, ValueError) as error:
+            errors["memory:system_commit"] = _failure(error)
         return Reading(sensors, groups, utilization, memory, None, errors)
 
     def close(self) -> None:
