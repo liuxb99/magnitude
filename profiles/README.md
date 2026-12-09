@@ -1,0 +1,1 @@
+Hardware profiles are research metadata, not native Magnitude configuration. Validate supported options before deployment. Keep upstream main clean; use rd/oda-sm120, rd/o87-lowmem, rd/debian-egpu for experiments and rd/integration for reviewed shared changes. Never commit credentials, private endpoints, model weights or unsanitized logs.
