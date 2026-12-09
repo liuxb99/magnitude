@@ -1,0 +1,17 @@
+{
+    "ram_gb":  32,
+    "gpu_bank_slots":  38,
+    "vram_gb":  8,
+    "observed_utc":  "2026-12-09T12:06:43Z",
+    "host_bank_bytes":  14094958592,
+    "drafter":  "none",
+    "host_bank_slots":  211,
+    "context":  4096,
+    "status":  "model_ready_inference_pending",
+    "os":  "Windows",
+    "gpu_used_mib":  5531,
+    "engine":  "0.3.21",
+    "gpu":  "RTX 4060",
+    "gpu_free_mib":  2426,
+    "model_quant":  "UD-IQ4_XS"
+}
